@@ -94,5 +94,5 @@ jobs:
     - name: Upload
       uses: actions/upload-artifact@v7
       with:
-        name: binaries
+        name: binaries-${{ runner.os }}
         path: build/*.a
