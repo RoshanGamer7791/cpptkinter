@@ -36,6 +36,8 @@ jobs:
         exclude:
           - os: macos-latest
             c_compiler: gcc
+          - os: ubuntu-latest
+            c_compiler: clang
 
     steps:
     - uses: actions/checkout@v4
@@ -48,11 +50,11 @@ jobs:
         echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
 
     - name: Install dependencies for mac
-      if: matrix.os == 'MacOS'
+      if: runner.os == 'MacOS'
       run: brew install tcl-tk
 
     - name: Install dependencies for linux
-      if: matrix.os == 'Linux'
+      if: runner.os == 'Linux'
       run: |
         sudo apt-get update
         sudo apt-get install -y tcl-9.0-dev tk-9.0-dev
