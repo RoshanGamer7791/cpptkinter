@@ -35,7 +35,3 @@ set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 
 target_include_directories(cpptk PUBLIC ${TCL_INCLUDE_PATH}  ${TK_INCLUDE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(cpptk PUBLIC ${TCL_LIBRARY} ${TK_LIBRARY} cpptcl)
-
-add_executable(test test/main.cpp)
-
-target_link_libraries(test PRIVATE cpptk cpptcl)
