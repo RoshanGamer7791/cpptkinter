@@ -57,16 +57,35 @@ jobs:
       if: runner.os == 'Linux'
       run: |
         sudo apt-get update
-        sudo apt-get install -y tcl-9.0-dev tk-9.0-dev
+        sudo apt-get install -y tcl9.0-dev tk9.0-dev
 
-    - name: Configure CMake
-      # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
-      # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
-      run: >
-        cmake -B build
-        -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
-        -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
-        -DCMAKE_BUILD_TYPE=Release
+    - name: Configure CMake (macOS)
+      if: runner.os == 'macOS'
+      run: |
+        P=$(brew --prefix tcl-tk)
+        cmake -B build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_FIND_FRAMEWORK=NEVER \
+          -DCMAKE_PREFIX_PATH="$P" \
+          -DTCL_INCLUDE_PATH="$P/include/tcl-tk" \
+          -DTK_INCLUDE_PATH="$P/include/tcl-tk" \
+          -DTCL_LIBRARY="$P/lib/libtcl9.1.dylib" \
+          -DTK_LIBRARY="$P/lib/libtcl9tk9.1.dylib"
+
+    - name: Configure CMake (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        LIBDIR=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+        cmake -B build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }} \
+          -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+          -DTCL_TCLSH=/usr/bin/tclsh9.0 \
+          -DTCL_INCLUDE_PATH=/usr/include/tcl9.0 \
+          -DTK_INCLUDE_PATH=/usr/include/tcl9.0 \
+          -DTCL_LIBRARY="/usr/lib/$LIBDIR/libtcl9.0.so" \
+          -DTK_LIBRARY="/usr/lib/$LIBDIR/libtcl9tk9.0.so"
+
 
     - name: Build
       # Build your program with the given configuration. Note that --config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
