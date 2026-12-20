@@ -53,7 +53,6 @@ namespace cpptk {
         void grid_propagate(bool propagate);
         void place(PlaceOptions& place_options);
         void place_forget();
-        void place_propagate(bool propagate);
     };
 }
 

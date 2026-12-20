@@ -18,7 +18,7 @@ namespace cpptk {
             opts._relief,
             "-borderwidth",
             std::to_string(opts._borderwidth),
-            "-hightlightthickness",
+            "-highlightthickness",
             std::to_string(opts._hightlightthickness),
             "-highlightcolor",
             opts._highlightcolor
@@ -36,7 +36,7 @@ namespace cpptk {
             opts._relief,
             "-borderwidth",
             std::to_string(opts._borderwidth),
-            "-hightlightthickness",
+            "-highlightthickness",
             std::to_string(opts._hightlightthickness),
             "-highlightcolor",
             opts._highlightcolor

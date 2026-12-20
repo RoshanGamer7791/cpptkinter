@@ -75,15 +75,6 @@ namespace cpptk {
         });
     }
 
-    void BaseWidget::place_propagate(bool propagate) {
-        this->interp.eval_vec({
-            "place",
-            "propagate",
-            widget_path,
-            std::to_string(propagate)
-        });
-    }
-
     void BaseWidget::place(PlaceOptions& place_options) {
         this->interp.eval_vec({
             "place",

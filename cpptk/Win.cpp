@@ -12,7 +12,7 @@ namespace cpptk {
     }
 
     std::string BaseWindow::geometry(const std::string& geometry) {
-        if (geometry.empty()) {
+        if (!geometry.empty()) {
             this->interp.eval_vec({
                 "wm",
                 "geometry",
@@ -31,7 +31,7 @@ namespace cpptk {
     }
 
     std::string BaseWindow::title(const std::string& title) {
-        if (title.empty()) {
+        if (!title.empty()) {
             this->interp.eval_vec({
                 "wm",
                 "title",
@@ -84,5 +84,12 @@ namespace cpptk {
 
         this->owned_protocol_cmds[name] = cmd;
         this->interp.eval_vec({"wm", "protocol", widget_path, name, cmd});
+    }
+
+    void BaseWindow::destroy() {
+        for (const auto& [_, cmd_name]: this->owned_protocol_cmds) {
+            this->interp.delete_obj_command(cmd_name);
+        }
+        Widget::destroy();
     }
 }

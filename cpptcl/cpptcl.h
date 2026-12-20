@@ -38,7 +38,6 @@ namespace cpptcl {
         int as_int();
         std::string as_string();
         bool as_bool();
-        std::vector<Obj> as_list();
     };
 
     class Interp {
@@ -52,7 +51,7 @@ namespace cpptcl {
         [[nodiscard]] std::string get_string_result() const { return Tcl_GetStringResult(this->_interp); }
         Obj get_obj_result() { return {*this, Tcl_GetObjResult(this->_interp)}; };
         void create_obj_command(const std::string& name, std::function<void(std::vector<Obj>&)> func);
-        void delete_obj_command(const std::string& name) const { Tcl_DeleteCommand(this->_interp, name.c_str()); }
+        void delete_obj_command(const std::string& name) const;
     };
 }
 

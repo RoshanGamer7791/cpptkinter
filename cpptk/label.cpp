@@ -53,13 +53,15 @@ namespace cpptk {
             "-fg",
             opts._fg,
             "-font",
-            "{ \"" + font_family + "\" " + std::to_string(font_size) + " " + font_weight + "}",
+            "\"" + font_family + "\" " + std::to_string(font_size) + " " + font_weight,
             "-anchor",
             std::string{opts._anchor},
             "-justify",
             opts._justify,
             "-wraplength",
-            std::to_string(opts._wraplength)
+            std::to_string(opts._wraplength),
+            "-text",
+            opts._text
         });
         master.register_widget(widget_path, this);
     }
@@ -74,13 +76,15 @@ namespace cpptk {
             "-fg",
             opts._fg,
             "-font",
-            "{ \"" + font_family + "\" " + std::to_string(font_size) + " " + font_weight + "}",
+            "\"" + font_family + "\" " + std::to_string(font_size) + " " + font_weight,
             "-anchor",
             std::string{opts._anchor},
             "-justify",
             opts._justify,
             "-wraplength",
-            std::to_string(opts._wraplength)
+            std::to_string(opts._wraplength),
+            "-text",
+            opts._text
         });
     }
 }

@@ -79,7 +79,7 @@ namespace cpptk {
         bool winfo_ismapped() { return this->winfo_bool("ismapped"); }
         bool winfo_viewable() { return this->winfo_bool("viewable"); }
         void register_widget(const std::string& path, Widget* widget) { this->children[path] = widget; }
-        void destroy() { this->interp.eval_vec({"destroy", widget_path}); master->children.erase(widget_path); }
+        virtual void destroy();
         std::string bind(const std::string& sequence, std::function<void(const Event&)> callback);
         void unbind(const std::string& sequence, const std::string& func_id);
         std::vector<Widget*> winfo_children();

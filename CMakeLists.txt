@@ -39,3 +39,15 @@ set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 
 target_include_directories(cpptk PUBLIC ${TCL_INCLUDE_PATH}  ${TK_INCLUDE_PATH} ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(cpptk PUBLIC ${TCL_LIBRARY} ${TK_LIBRARY} cpptcl)
+
+add_executable(example_win examples/window/main.cpp)
+target_link_libraries(example_win PRIVATE cpptk)
+
+add_executable(example_toplevel examples/toplevel/main.cpp)
+target_link_libraries(example_toplevel PRIVATE cpptk)
+
+add_executable(example_draggable_frame examples/draggable_frame/main.cpp)
+target_link_libraries(example_draggable_frame PRIVATE cpptk)
+
+add_executable(example_label examples/label/main.cpp)
+target_link_libraries(example_label PRIVATE cpptk)

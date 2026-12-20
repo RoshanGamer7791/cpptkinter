@@ -139,4 +139,12 @@ namespace cpptk {
         _bg = bg;
         return *this;
     }
+
+    void Widget::destroy() {
+        for (const auto& [_, cmd_name]: this->owned_bind_cmds) {
+            this->interp.delete_obj_command(cmd_name);
+        }
+        this->interp.eval_vec({"destroy", widget_path});
+        master->children.erase(widget_path);
+    }
 }

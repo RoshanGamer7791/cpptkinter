@@ -21,6 +21,7 @@ namespace cpptk {
         std::string title(const std::string& title = "");
         static void mainloop() { Tk_MainLoop(); }
         void resizeable(bool x, bool y);
+        void destroy() override;
         void withdraw() {this->wm_void("withdraw");}
         void deiconify() {this->wm_void("deiconify");}
         void iconify() {this->wm_void("iconify");}

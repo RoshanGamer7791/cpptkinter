@@ -47,23 +47,6 @@ namespace cpptcl {
         return val != 0;
     }
 
-    std::vector<Obj> Obj::as_list() {
-        Tcl_Size count = 0;
-        Tcl_Obj** elems = nullptr;
-        if (Tcl_ListObjGetElements(this->_interp, this->_obj, &count, &elems) != TCL_OK) {
-            throw std::runtime_error(Tcl_GetStringResult(this->_interp));
-        }
-
-        std::vector<Tcl_Obj*> tcl_list;
-        for (Tcl_Size i = 0; i < count; ++i) tcl_list.emplace_back(elems[i]);
-        std::vector<Obj> out;
-        for (Tcl_Obj* obj: tcl_list) {
-            cpptcl::Obj _obj(this->_interp_obj, obj);
-            out.push_back(_obj);
-        }
-        return out;
-    }
-
     Interp::Interp() {
         this->_interp = Tcl_CreateInterp();
         if (Tcl_Init(this->_interp) != TCL_OK) {
@@ -129,6 +112,12 @@ namespace cpptcl {
         if (this->_interp) {
             Tcl_DeleteInterp(this->_interp);
             this->_interp = nullptr;
+        }
+    }
+
+    void Interp::delete_obj_command(const std::string& name) const {
+        if (this->_interp && !Tcl_InterpDeleted(this->_interp)) {
+            Tcl_DeleteCommand(this->_interp, name.c_str());
         }
     }
 }
