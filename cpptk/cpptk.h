@@ -8,5 +8,6 @@
 #include "Tk.h"
 #include "Toplevel.h"
 #include "frame.h"
+#include "label.h"
 
 #endif //CPPTKINTER_CPPTK_H

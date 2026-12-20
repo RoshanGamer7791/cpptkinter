@@ -13,26 +13,15 @@ namespace cpptk {
         int _borderwidth = 0;
         int& _border = _borderwidth;
         std::string _relief = "flat";
+        int _hightlightthickness = 0;
+        std::string _highlightcolor = "white";
 
-        FrameOpts& bg(const std::string& bg) {
-            _bg = bg;
-            return *this;
-        }
-
-        FrameOpts& borderwidth(int borderwidth) {
-            _borderwidth = borderwidth;
-            return *this;
-        }
-
-        FrameOpts& border(int border) {
-            _border = border;
-            return *this;
-        }
-
-        FrameOpts& relief(const std::string& relief) {
-            _relief = relief;
-            return *this;
-        }
+        FrameOpts& bg(const std::string& bg);
+        FrameOpts& borderwidth(int borderwidth);
+        FrameOpts& border(int border);
+        FrameOpts& relief(const std::string& relief);
+        FrameOpts& hightlightthickness(int hightlightthickness);
+        FrameOpts& highlightcolor(const std::string& highlightcolor);
     };
 
     class Frame: public BaseWidget {

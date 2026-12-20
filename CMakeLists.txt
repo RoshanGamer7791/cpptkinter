@@ -31,7 +31,9 @@ add_library(cpptk cpptk/widget.h
         cpptk/frame.cpp
         cpptk/frame.h
         cpptk/widget.cpp
-        cpptk/Win.cpp)
+        cpptk/Win.cpp
+        cpptk/label.cpp
+        cpptk/label.h)
 
 set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 

@@ -17,7 +17,11 @@ namespace cpptk {
             "-relief",
             opts._relief,
             "-borderwidth",
-            std::to_string(opts._borderwidth)
+            std::to_string(opts._borderwidth),
+            "-hightlightthickness",
+            std::to_string(opts._hightlightthickness),
+            "-highlightcolor",
+            opts._highlightcolor
         });
         master.register_widget(widget_path, this);
     }
@@ -31,7 +35,41 @@ namespace cpptk {
             "-relief",
             opts._relief,
             "-borderwidth",
-            std::to_string(opts._borderwidth)
+            std::to_string(opts._borderwidth),
+            "-hightlightthickness",
+            std::to_string(opts._hightlightthickness),
+            "-highlightcolor",
+            opts._highlightcolor
         });
+    }
+
+    FrameOpts& FrameOpts::bg(const std::string& bg) {
+        _bg = bg;
+        return *this;
+    }
+
+    FrameOpts& FrameOpts::borderwidth(int borderwidth) {
+        _borderwidth = borderwidth;
+        return *this;
+    }
+
+    FrameOpts& FrameOpts::border(int border) {
+        _border = border;
+        return *this;
+    }
+
+    FrameOpts& FrameOpts::relief(const std::string& relief) {
+        _relief = relief;
+        return *this;
+    }
+
+    FrameOpts& FrameOpts::highlightcolor(const std::string& highlightcolor) {
+        _highlightcolor = highlightcolor;
+        return *this;
+    }
+
+    FrameOpts& FrameOpts::hightlightthickness(int hightlightthickness) {
+        _hightlightthickness = hightlightthickness;
+        return *this;
     }
 }
