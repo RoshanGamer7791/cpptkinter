@@ -1,5 +1,3 @@
-# This starter workflow is for a CMake project running on multiple platforms. There is a different starter workflow if you just want a single platform.
-# See: https://github.com/actions/starter-workflows/blob/main/ci/cmake-single-platform.yml
 name: CMake on multiple platforms
 
 on:
@@ -11,127 +9,98 @@ on:
 jobs:
   build:
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
 
     strategy:
-      # Set fail-fast to false to ensure that feedback is delivered for all matrix combinations. Consider changing this to true when your workflow is stable.
       fail-fast: false
-
-      # Set up a matrix to run the following 3 configurations:
-      # 1. <Windows, Release, latest MSVC compiler toolchain on the default runner image, default generator>
-      # 2. <Linux, Release, latest GCC compiler toolchain on the default runner image, default generator>
-      # 3. <Linux, Release, latest Clang compiler toolchain on the default runner image, default generator>
-      #
-      # To add more build types (Release, Debug, RelWithDebInfo, etc.) customize the build_type list.
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        build_type: [Release]
-        c_compiler: [gcc, clang]
         include:
           - os: ubuntu-latest
+            shell: bash
             c_compiler: gcc
             cpp_compiler: g++
           - os: macos-latest
+            shell: bash
             c_compiler: clang
             cpp_compiler: clang++
           - os: windows-latest
+            shell: msys2 {0}
             c_compiler: gcc
             cpp_compiler: g++
-        exclude:
-          - os: macos-latest
-            c_compiler: gcc
-          - os: ubuntu-latest
-            c_compiler: clang
-          - os: windows-latest
-            c_compiler: clang
 
     steps:
-    - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-    - name: Set reusable strings
-      # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
-      id: strings
-      shell: bash
-      run: |
-        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+      - name: Install dependencies for macOS
+        if: runner.os == 'macOS'
+        run: brew install tcl-tk
 
-    - name: Install dependencies for mac
-      if: runner.os == 'MacOS'
-      run: brew install tcl-tk
+      - name: Install dependencies for Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tcl9.0-dev tk9.0-dev
 
-    - name: Install dependencies for linux
-      if: runner.os == 'Linux'
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y tcl9.0-dev tk9.0-dev
-
-    - name: Install dependencies for Windows
-      if: runner.os == 'Windows'
-      uses: msys2/setup-msys2@v2
-      with:
+      - name: Install dependencies for Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
           msystem: UCRT64
           install: >-
-            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-toolchain
             mingw-w64-ucrt-x86_64-tcl
             mingw-w64-ucrt-x86_64-tk
 
-    - name: Configure CMake (macOS)
-      if: runner.os == 'macOS'
-      run: |
-        P=$(brew --prefix tcl-tk)
-        cmake -B build \
-          -DCMAKE_BUILD_TYPE=Release \
-          -DCMAKE_FIND_FRAMEWORK=NEVER \
-          -DCMAKE_PREFIX_PATH="$P" \
-          -DTCL_INCLUDE_PATH="$P/include/tcl-tk" \
-          -DTK_INCLUDE_PATH="$P/include/tcl-tk" \
-          -DTCL_LIBRARY="$P/lib/libtcl9.1.dylib" \
-          -DTK_LIBRARY="$P/lib/libtcl9tk9.1.dylib"
+      - name: Configure CMake (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          P=$(brew --prefix tcl-tk)
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_FIND_FRAMEWORK=NEVER \
+            -DCMAKE_PREFIX_PATH="$P" \
+            -DTCL_INCLUDE_PATH="$P/include/tcl-tk" \
+            -DTK_INCLUDE_PATH="$P/include/tcl-tk" \
+            -DTCL_LIBRARY="$P/lib/libtcl9.1.dylib" \
+            -DTK_LIBRARY="$P/lib/libtcl9tk9.1.dylib"
 
-    - name: Configure CMake (Linux)
-      if: runner.os == 'Linux'
-      run: |
-        LIBDIR=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
-        cmake -B build \
-          -DCMAKE_BUILD_TYPE=Release \
-          -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }} \
-          -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
-          -DTCL_TCLSH=/usr/bin/tclsh9.0 \
-          -DTCL_INCLUDE_PATH=/usr/include/tcl9.0 \
-          -DTK_INCLUDE_PATH=/usr/include/tcl9.0 \
-          -DTCL_LIBRARY="/usr/lib/$LIBDIR/libtcl9.0.so" \
-          -DTK_LIBRARY="/usr/lib/$LIBDIR/libtcl9tk9.0.so"
+      - name: Configure CMake (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          LIBDIR=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }} \
+            -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+            -DTCL_TCLSH=/usr/bin/tclsh9.0 \
+            -DTCL_INCLUDE_PATH=/usr/include/tcl9.0 \
+            -DTK_INCLUDE_PATH=/usr/include/tcl9.0 \
+            -DTCL_LIBRARY="/usr/lib/$LIBDIR/libtcl9.0.so" \
+            -DTK_LIBRARY="/usr/lib/$LIBDIR/libtcl9tk9.0.so"
 
-    - name: Configure CMake (Windows)
-      if: runner.os == 'Windows'
-      shell: msys2 {0}
-      run: |
-        cmake -B build \
-          -G Ninja \
-          -DCMAKE_BUILD_TYPE=Release \
-          -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
-          -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }} \
-          -DTCL_TCLSH=/ucrt64/bin/tclsh86.exe \
-          -DTCL_INCLUDE_PATH=/ucrt64/include \
-          -DTK_INCLUDE_PATH=/ucrt64/include \
-          -DTCL_LIBRARY=/ucrt64/lib/libtcl86.dll.a \
-          -DTK_LIBRARY=/ucrt64/lib/libtk86.dll.a
+      - name: Configure CMake (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          cmake -B build \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+            -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }} \
+            -DTCL_TCLSH=/ucrt64/bin/tclsh86.exe \
+            -DTCL_INCLUDE_PATH=/ucrt64/include \
+            -DTK_INCLUDE_PATH=/ucrt64/include \
+            -DTCL_LIBRARY=/ucrt64/lib/libtcl86.dll.a \
+            -DTK_LIBRARY=/ucrt64/lib/libtk86.dll.a
 
+      - name: Build
+        run: cmake --build build --config Release
 
-    - name: Build
-      # Build your program with the given configuration. Note that --config is needed because the default Windows generator is a multi-config generator (Visual Studio generator).
-      run: cmake --build build --config Release
-      
-    - name: Upload
-      if: runner.os != 'Windows'
-      uses: actions/upload-artifact@v7
-      with:
-        name: binaries-${{ runner.os }}-${{ matrix.c_compiler }}
-        path: build/*.a
-
-    - name: Upload for Windows
-      if: runner.os == 'Windows'
-      uses: actions/upload-artifact@v7
-      with:
-        name: binaries-${{ runner.os }}-${{ matrix.c_compiler }}
-        path: build/*.lib
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: binaries-${{ runner.os }}-${{ matrix.c_compiler }}
+          path: build/*.a
