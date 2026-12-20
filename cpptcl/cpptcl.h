@@ -12,7 +12,14 @@
 #include <functional>
 
 #if (TCL_MAJOR_VERSION < 9) || (TK_MAJOR_VERSION < 9)
-#error "Cannot compile with versions older than Tcl/Tk 9"
+#  ifndef TCL_SIZE_MAX
+#    include <limits.h>
+#    define TCL_SIZE_MAX INT_MAX
+     typedef int Tcl_Size;
+#    define TCL_SIZE_MODIFIER ""
+#    define Tcl_GetSizeIntFromObj Tcl_GetIntFromObj
+#    define Tcl_NewSizeIntObj Tcl_NewIntObj
+#  endif
 #endif
 
 namespace cpptcl {
