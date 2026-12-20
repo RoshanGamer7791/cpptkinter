@@ -29,7 +29,9 @@ add_library(cpptk cpptk/widget.h
         cpptk/basewidget.cpp
         cpptk/basewidget.h
         cpptk/frame.cpp
-        cpptk/frame.h)
+        cpptk/frame.h
+        cpptk/widget.cpp
+        cpptk/Win.cpp)
 
 set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 

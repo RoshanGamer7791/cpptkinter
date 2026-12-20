@@ -7,4 +7,10 @@
 namespace cpptk {
     Tk::Tk(): BaseWindow(owned_interp) {
     }
+
+    Tk::~Tk() {
+        if (this->interp._interp) {
+            this->interp.destroy();
+        }
+    }
 }

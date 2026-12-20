@@ -98,4 +98,51 @@ namespace cpptk {
             std::to_string(place_options._height)
         });
     }
+
+    PackOptions& PackOptions::side(const std::string& side) {
+        _side = side;
+        return *this;
+    }
+    PackOptions& PackOptions::fill(const std::string& fill) {
+        _fill = fill;
+        return *this;
+    }
+    PackOptions& PackOptions::expand(bool expand) {
+        _expand = expand;
+        return *this;
+    }
+    PackOptions& PackOptions::padx(int padx) {
+        _padx = padx;
+        return *this;
+    }
+    PackOptions& PackOptions::pady(int pady) {
+        _pady = pady;
+        return *this;
+    }
+
+    GridOptions& GridOptions::row(int row) {
+        _row = row;
+        return *this;
+    }
+    GridOptions& GridOptions::column(int col) {
+        _col = col;
+        return *this;
+    }
+
+    PlaceOptions& PlaceOptions::x(int x) {
+        _x = x;
+        return *this;
+    }
+    PlaceOptions& PlaceOptions::y(int y) {
+        _y = y;
+        return *this;
+    }
+    PlaceOptions& PlaceOptions::width(int width) {
+        _width = width;
+        return *this;
+    }
+    PlaceOptions& PlaceOptions::height(int height) {
+        _height = height;
+        return *this;
+    }
 }

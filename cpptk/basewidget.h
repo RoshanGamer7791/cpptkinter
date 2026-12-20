@@ -15,41 +15,19 @@ namespace cpptk {
         int _padx = 0;
         int _pady = 0;
 
-        PackOptions& side(const std::string& side) {
-            _side = side;
-            return *this;
-        }
-        PackOptions& fill(const std::string& fill) {
-            _fill = fill;
-            return *this;
-        }
-        PackOptions& expand(bool expand) {
-            _expand = expand;
-            return *this;
-        }
-        PackOptions& padx(int padx) {
-            _padx = padx;
-            return *this;
-        }
-        PackOptions& pady(int pady) {
-            _pady = pady;
-            return *this;
-        }
+        PackOptions& side(const std::string& side);
+        PackOptions& fill(const std::string& fill);
+        PackOptions& expand(bool expand);
+        PackOptions& padx(int padx);
+        PackOptions& pady(int pady);
     };
 
     struct GridOptions {
         int _row = 0;
         int _col = 0;
 
-        GridOptions& row(int row) {
-            _row = row;
-            return *this;
-        }
-
-        GridOptions& column(int col) {
-            _col = col;
-            return *this;
-        }
+        GridOptions& row(int row);
+        GridOptions& column(int col);
     };
 
     struct PlaceOptions {
@@ -58,25 +36,10 @@ namespace cpptk {
         int _width = 0;
         int _height = 0;
 
-        PlaceOptions& x(int x) {
-            _x = x;
-            return *this;
-        }
-
-        PlaceOptions& y(int y) {
-            _y = y;
-            return *this;
-        }
-
-        PlaceOptions& width(int width) {
-            _width = width;
-            return *this;
-        }
-
-        PlaceOptions& height(int height) {
-            _height = height;
-            return *this;
-        }
+        PlaceOptions& x(int x);
+        PlaceOptions& y(int y);
+        PlaceOptions& width(int width);
+        PlaceOptions& height(int height);
     };
 
     class BaseWidget: public Widget {
