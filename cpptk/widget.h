@@ -10,10 +10,6 @@
 #include <functional>
 #include "cpptcl/cpptcl.h"
 
-#if (TCL_MAJOR_VERSION < 9) || (TK_MAJOR_VERSION < 9)
-#error "Cannot compile with versions older than Tcl/Tk 9"
-#endif
-
 namespace cpptk {
     class Widget;
 
