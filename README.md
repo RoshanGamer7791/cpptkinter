@@ -12,6 +12,7 @@ This library contains:
 * Toplevel (Shows you how to create a toplevel)
 * Draggable Frame (Shows you how to create a frame and make it draggable)
 * Label (Shows you how to create a label)
+* Tk Test (Shows you a window showing the Tcl and Tk version just like pythons tkinter test)
 
 ## Build instructions
 
