@@ -46,9 +46,9 @@ namespace cpptcl {
         Interp();
         ~Interp();
         void destroy();
-        [[nodiscard]] int eval_str(const std::string& code) const { return Tcl_Eval(this->_interp, code.c_str()); };
+        int eval_str(const std::string& code) const { return Tcl_Eval(this->_interp, code.c_str()); };
         int eval_vec(const std::vector<std::string>& code);
-        [[nodiscard]] std::string get_string_result() const { return Tcl_GetStringResult(this->_interp); }
+        std::string get_string_result() const { return Tcl_GetStringResult(this->_interp); }
         Obj get_obj_result() { return {*this, Tcl_GetObjResult(this->_interp)}; };
         void create_obj_command(const std::string& name, std::function<void(std::vector<Obj>&)> func);
         void delete_obj_command(const std::string& name) const;

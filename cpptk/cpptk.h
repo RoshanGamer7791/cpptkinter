@@ -9,5 +9,6 @@
 #include "Toplevel.h"
 #include "frame.h"
 #include "label.h"
+#include "button.h"
 
 #endif //CPPTKINTER_CPPTK_H

@@ -13,7 +13,6 @@ namespace cpptk {
         cpptcl::Interp owned_interp;
     public:
         Tk();
-        ~Tk() override;
     };
 }
 

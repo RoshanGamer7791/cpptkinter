@@ -33,7 +33,9 @@ add_library(cpptk cpptk/widget.h
         cpptk/widget.cpp
         cpptk/Win.cpp
         cpptk/label.cpp
-        cpptk/label.h)
+        cpptk/label.h
+        cpptk/button.cpp
+        cpptk/button.h)
 
 set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 
@@ -51,3 +53,6 @@ target_link_libraries(example_draggable_frame PRIVATE cpptk)
 
 add_executable(example_label examples/label/main.cpp)
 target_link_libraries(example_label PRIVATE cpptk)
+
+add_executable(example_tk_test examples/tk_test/main.cpp)
+target_link_libraries(example_tk_test PRIVATE cpptk)

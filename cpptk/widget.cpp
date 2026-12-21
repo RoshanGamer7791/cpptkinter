@@ -141,10 +141,16 @@ namespace cpptk {
     }
 
     void Widget::destroy() {
+        for (Widget* widget: this->winfo_children()) widget->destroy();
+        this->children.clear();
         for (const auto& [_, cmd_name]: this->owned_bind_cmds) {
             this->interp.delete_obj_command(cmd_name);
         }
-        this->interp.eval_vec({"destroy", widget_path});
-        master->children.erase(widget_path);
+
+        if (!this->widget_path.empty()) {
+            this->interp.eval_vec({"destroy", widget_path});
+            this->widget_path.clear();
+        }
+        if (this->master) master->children.erase(widget_path);
     }
 }
