@@ -1,6 +1,6 @@
 ﻿# cpptkinter
 
-A library that contains a tkinter-like wrapper for Tk
+A library that contains a tkinter-like wrapper for Tk in C++
 
 This library contains:
 * cpptcl (This is the Tcl Wrapper)

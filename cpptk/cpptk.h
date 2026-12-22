@@ -10,5 +10,6 @@
 #include "frame.h"
 #include "label.h"
 #include "button.h"
+#include "canvas.h"
 
 #endif //CPPTKINTER_CPPTK_H

@@ -41,6 +41,9 @@ namespace cpptcl {
     };
 
     class Interp {
+    protected:
+        int after_id = 0;
+        std::unordered_map<int, std::string> after_cbs;
     public:
         Tcl_Interp* _interp;
         Interp();
@@ -52,6 +55,9 @@ namespace cpptcl {
         Obj get_obj_result() { return {*this, Tcl_GetObjResult(this->_interp)}; };
         void create_obj_command(const std::string& name, std::function<void(std::vector<Obj>&)> func);
         void delete_obj_command(const std::string& name) const;
+        std::string after(int ms, std::function<void()> cb);
+        void after_cancel(const std::string& cmd_code);
+        std::string after_idle(std::function<void()> cb);
     };
 }
 

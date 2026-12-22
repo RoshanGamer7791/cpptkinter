@@ -35,7 +35,9 @@ add_library(cpptk cpptk/widget.h
         cpptk/label.cpp
         cpptk/label.h
         cpptk/button.cpp
-        cpptk/button.h)
+        cpptk/button.h
+        cpptk/canvas.cpp
+        cpptk/canvas.h)
 
 set_target_properties(cpptk PROPERTIES LINKER_LANGUAGE CXX)
 

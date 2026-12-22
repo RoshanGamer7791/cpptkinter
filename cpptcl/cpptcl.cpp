@@ -5,6 +5,7 @@
 #include "cpptcl.h"
 
 #include <stdexcept>
+#include <format>
 
 namespace cpptcl {
     Obj::Obj(cpptcl::Interp& interp, Tcl_Obj* obj): _interp_obj(interp) {
@@ -59,9 +60,7 @@ namespace cpptcl {
     }
 
     Interp::~Interp() {
-        if (this->_interp) {
-            Tcl_DeleteInterp(this->_interp);
-        }
+        this->destroy();
     }
 
     int Interp::eval_vec(const std::vector<std::string>& code) {
@@ -110,6 +109,9 @@ namespace cpptcl {
 
     void Interp::destroy() {
         if (this->_interp) {
+            for (const auto& [_, cmd_name]: this->after_cbs) {
+                this->delete_obj_command(cmd_name);
+            }
             Tcl_DeleteInterp(this->_interp);
             this->_interp = nullptr;
         }
@@ -119,5 +121,46 @@ namespace cpptcl {
         if (this->_interp && !Tcl_InterpDeleted(this->_interp)) {
             Tcl_DeleteCommand(this->_interp, name.c_str());
         }
+    }
+
+    std::string Interp::after(int ms, std::function<void()> cb) {
+        std::string cmd_name = std::format("cpptk_after_{}", ++after_id);
+        this->create_obj_command(cmd_name, [&](std::vector<Obj>&) {
+            cb();
+        });
+
+        this->after_cbs[after_id] = cmd_name;
+
+        this->eval_vec({
+            "after",
+            std::to_string(ms),
+            cmd_name
+        });
+
+        return this->get_string_result();
+    }
+
+    void Interp::after_cancel(const std::string& cmd_code) {
+        this->eval_vec({
+            "after",
+            "cancel",
+            cmd_code
+        });
+    }
+
+    std::string Interp::after_idle(std::function<void()> cb) {
+        std::string cmd_name = std::format("cpptk_after_{}", ++after_id);
+
+        this->create_obj_command(cmd_name, [&](std::vector<Obj>&) {
+            cb();
+        });
+
+        this->eval_vec({
+            "after",
+            "idle",
+            cmd_name
+        });
+
+        return this->get_string_result();
     }
 }
